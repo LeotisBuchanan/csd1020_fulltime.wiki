@@ -23,3 +23,21 @@ Compare six countries over the last 2-year period.Factors to compare
 - Political climate
 - Country security
 - General public sentiment in the countries
+
+
+
+
+%md ## Columns and Expressions
+
+Columns in Spark are similar to columns in a spreadsheet, R dataframe, or pandas DataFrame. 
+You can select, manipulate, and remove columns from DataFrames and these operations are represented as expressions.
+To Spark, columns are logical constructions that simply represent a value computed on a per-record basis by means of an expression.
+This means that to have a real value for a column, we need to have a row; and to have a row, we need to have a DataFrame. 
+You cannot manipulate an individual column outside the context of a DataFrame; 
+you must use Spark transformations within a DataFrame to modify the contents of a column.Columns
+There are a lot of different ways to construct and refer to columns but the two simplest ways are by using the col or column functions. 
+To use either of these functions, you pass in a column name:
+
+
+
+val df2 = df.select( df.col("count") - 1 )
